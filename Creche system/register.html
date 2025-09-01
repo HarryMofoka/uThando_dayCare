@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Register Child - Thandanani Day Care</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header>
+    <h1>Register Your Child</h1>
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="register.html" class="active">Register</a></li>
+        <li><a href="admin.html">Admin Panel</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="form-container">
+    <form id="registerForm">
+      <label for="childName">Child's Name:</label>
+      <input type="text" id="childName" required>
+
+      <label for="age">Age:</label>
+      <select id="age" required>
+        <option value="">Select Age</option>
+        <option value="2">2</option>
+        <option value="3">3</option>
+        <option value="4">4</option>
+        <option value="5">5</option>
+        <option value="6">6+</option>
+      </select>
+
+      <label>Gender:</label>
+      <div class="radio-group">
+        <input type="radio" name="gender" value="Male" required> Male
+        <input type="radio" name="gender" value="Female"> Female
+      </div>
+
+      <label for="parentContact">Parent Contact:</label>
+      <input type="tel" id="parentContact" placeholder="e.g. 0821234567" required>
+
+      <label>
+        <input type="checkbox" id="agree" required> I agree to the terms and conditions
+      </label>
+
+      <button type="submit">Register</button>
+    </form>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 Thandanani Day Care</p>
+  </footer>
+</body>
+</html>
