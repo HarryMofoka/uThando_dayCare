@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Enroll your child at Thandanani Day Care. View transparent age-based ZAR fees and submit your registration online.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <title>Register Child — Thandanani Day Care</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="fees.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header>
+    <h1>Register Your Child</h1>
+    <nav aria-label="Main navigation">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="register.html" class="active" aria-current="page">Register</a></li>
+        <li><a href="admin.html">Staff Portal</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main-content" class="form-container">
+    <section class="card" style="margin-bottom: 1.25rem;" aria-label="Monthly fee tiers">
+      <h3>Monthly Fee Schedule (ZAR)</h3>
+      <ul class="fee-list">
+        <li><span>Age 2–3 (Toddlers)</span><strong>R1,000 / month</strong></li>
+        <li><span>Age 4–5 (Pre-School)</span><strong>R1,200 / month</strong></li>
+        <li><span>Age 6+ (Grade R Prep)</span><strong>R1,500 / month</strong></li>
+      </ul>
+    </section>
+
+    <form id="registerForm" novalidate>
+      <div id="liveFeePreview" class="fee-banner" aria-live="polite">
+        Select child's age to calculate the monthly ZAR fee.
+      </div>
+
+      <div id="formFeedback" class="status-banner" role="status" aria-live="polite" hidden></div>
+
+      <div class="field">
+        <label for="childName">Child's Full Name</label>
+        <input type="text" id="childName" name="childName" placeholder="e.g. Lethabo Mokoena" required>
+      </div>
+
+      <div class="field">
+        <label for="age">Child's Age</label>
+        <select id="age" name="age" required>
+          <option value="">Select Age</option>
+          <option value="2">2 years (R1,000 / month)</option>
+          <option value="3">3 years (R1,000 / month)</option>
+          <option value="4">4 years (R1,200 / month)</option>
+          <option value="5">5 years (R1,200 / month)</option>
+          <option value="6">6+ years (R1,500 / month)</option>
+        </select>
+      </div>
+
+      <fieldset>
+        <legend>Gender</legend>
+        <div class="radio-group">
+          <label for="genderMale">
+            <input type="radio" id="genderMale" name="gender" value="Male" required>
+            Male
+          </label>
+          <label for="genderFemale">
+            <input type="radio" id="genderFemale" name="gender" value="Female">
+            Female
+          </label>
+          <label for="genderOther">
+            <input type="radio" id="genderOther" name="gender" value="Other">
+            Other
+          </label>
+        </div>
+      </fieldset>
+
+      <div class="field">
+        <label for="guardianName">Parent / Guardian Full Name</label>
+        <input type="text" id="guardianName" name="guardianName" placeholder="e.g. Nomsa Mokoena" required>
+      </div>
+
+      <div class="field">
+        <label for="parentEmail">Parent Email (optional)</label>
+        <input type="email" id="parentEmail" name="parentEmail" placeholder="nomsa@example.co.za">
+      </div>
+
+      <div class="field">
+        <label for="parentContact">Parent Contact Number (South Africa)</label>
+        <input type="tel" id="parentContact" name="parentContact" placeholder="e.g. 0821234567" required>
+      </div>
+
+      <div class="field">
+        <label for="emergencyContact">Emergency Contact Number</label>
+        <input type="tel" id="emergencyContact" name="emergencyContact" placeholder="e.g. 0739876543" required>
+      </div>
+
+      <div class="field">
+        <label for="startDate">Preferred Start Date</label>
+        <input type="date" id="startDate" name="startDate" required>
+      </div>
+
+      <div class="field">
+        <label for="allergies">Allergies / Medical Notes</label>
+        <textarea id="allergies" name="allergies" rows="2" placeholder="List any allergies, dietary needs, or write None"></textarea>
+      </div>
+
+      <label class="checkbox-label" for="agree">
+        <input type="checkbox" id="agree" name="agree" required>
+        <span>
+          I agree to the
+          <button type="button" id="openTermsBtn" class="btn-link">
+            Terms &amp; Conditions and POPIA Privacy Notice
+          </button>
+        </span>
+      </label>
+
+      <button type="submit">Submit Registration</button>
+    </form>
+
+    <dialog id="termsModal" aria-labelledby="termsHeading">
+      <h3 id="termsHeading">Terms &amp; Conditions and POPIA Privacy Notice</h3>
+      <p>
+        Thandanani Day Care collects parent/guardian and child information solely for enrollment,
+        emergency contact, dietary/allergy care, and monthly fee administration in compliance with
+        South Africa's Protection of Personal Information Act (POPIA).
+      </p>
+      <p>
+        Monthly fees are payable in advance by the 3rd of each month. One calendar month's written
+        notice is required prior to withdrawal.
+      </p>
+      <button type="button" id="closeTermsBtn" class="btn-primary">Close</button>
+    </dialog>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Thandanani Day Care (uThando Day Care) | All rights reserved</p>
+  </footer>
+</body>
+</html>

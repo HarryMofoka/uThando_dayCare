@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Authenticated Staff Portal for managing Thandanani Day Care enrollments.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <title>Staff Portal — Thandanani Day Care</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="fees.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header>
+    <h1>Staff Administration Portal</h1>
+    <nav aria-label="Main navigation">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="register.html">Register</a></li>
+        <li><a href="admin.html" class="active" aria-current="page">Staff Portal</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main-content" class="container">
+    <section id="adminLoginSection" class="form-container">
+      <form id="adminLoginForm" novalidate>
+        <h2 style="margin: 0;">Staff Sign In Required</h2>
+        <p style="margin: 0; color: var(--muted); font-size: 0.9rem;">
+          Child and guardian records are restricted to authorized Thandanani Day Care staff.
+        </p>
+
+        <div id="loginFeedback" class="status-banner" role="alert" hidden></div>
+
+        <div class="field">
+          <label for="adminUsername">Staff Username</label>
+          <input type="text" id="adminUsername" autocomplete="username" required placeholder="admin">
+        </div>
+
+        <div class="field">
+          <label for="adminPassword">Password</label>
+          <input type="password" id="adminPassword" autocomplete="current-password" required placeholder="••••••••">
+        </div>
+
+        <button type="submit">Sign In</button>
+      </form>
+    </section>
+
+    <section id="adminDashboard" hidden>
+      <div class="admin-header-bar">
+        <div>
+          <h2 style="margin: 0;">Registered Children</h2>
+          <small id="storageModeBadge" style="color: var(--accent);"></small>
+        </div>
+        <div style="display: flex; gap: 0.75rem; align-items: center;">
+          <span>Showing: <strong id="statTotal">0</strong></span>
+          <span>Monthly Total: <strong id="statRevenue">R0</strong></span>
+          <button type="button" id="logoutBtn" class="btn-secondary">Sign Out</button>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <input type="search" id="searchInput" placeholder="Search child, guardian, or phone..." aria-label="Search enrollments">
+        <select id="ageFilter" aria-label="Filter by age group">
+          <option value="all">All Ages</option>
+          <option value="2-3">Age 2–3</option>
+          <option value="4-5">Age 4–5</option>
+          <option value="6+">Age 6+</option>
+        </select>
+        <select id="statusFilter" aria-label="Filter by enrollment status">
+          <option value="all">All Statuses</option>
+          <option value="Pending">Pending</option>
+          <option value="Approved">Approved</option>
+          <option value="Paid">Paid</option>
+        </select>
+        <button type="button" id="exportCsvBtn" class="btn-secondary">Export CSV</button>
+      </div>
+
+      <div class="table-wrap">
+        <table id="recordsTable">
+          <thead>
+            <tr>
+              <th>Child Name</th>
+              <th>Age</th>
+              <th>Gender</th>
+              <th>Guardian</th>
+              <th>Contact</th>
+              <th>Allergies</th>
+              <th>Fee (ZAR)</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+        <div id="emptyState" class="empty-state" hidden>
+          No matching enrollment records found. New registrations submitted via the Register page will appear here.
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Thandanani Day Care (uThando Day Care) | All rights reserved</p>
+  </footer>
+</body>
+</html>
