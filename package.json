@@ -1,0 +1,12 @@
+{
+  "name": "uthando-daycare",
+  "version": "1.0.0",
+  "description": "Thandanani Day Care (uThando Day Care) enrollment portal with Node.js JSON persistence and staff admin panel.",
+  "private": true,
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test tests/daycare.test.mjs",
+    "lint": "node --check fees.js && node --check app.js && node --check server.mjs"
+  },
+  "license": "MIT"
+}
